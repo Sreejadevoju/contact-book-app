@@ -3,13 +3,13 @@ const cors = require('cors');
 const bodyParser = require('body-parser');
 const { db, addContact, getContacts, getCount, deleteContact, init } = require('./db');
 
-init(); // Ensure table exists
+init();
 
 const app = express();
 app.use(cors());
 app.use(bodyParser.json());
 
-// Add new contact
+
 app.post('/contacts', async (req, res) => {
     try {
         const contact = await addContact(req.body);
@@ -18,8 +18,6 @@ app.post('/contacts', async (req, res) => {
         res.status(500).json({ error: err.message });
     }
 });
-
-// Get contacts with pagination
 app.get('/contacts', async (req, res) => {
     const page = parseInt(req.query.page) || 1;
     const limit = parseInt(req.query.limit) || 10;
@@ -39,7 +37,7 @@ app.get('/contacts', async (req, res) => {
     }
 });
 
-// Delete contact
+
 app.delete('/contacts/:id', async (req, res) => {
     try {
         await deleteContact(req.params.id);
@@ -49,4 +47,4 @@ app.delete('/contacts/:id', async (req, res) => {
     }
 });
 
-app.listen(5000, () => console.log('Server listening on http://localhost:5000'));
+app.listen(5000, () => console.log('Server listening on 5000'));
